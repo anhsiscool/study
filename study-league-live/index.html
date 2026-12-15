@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Study League</title><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+</head><body>
+<div id="auth" class="auth"><div class="authbox"><div class="brand"><span class="logo">✦</span><b>STUDY LEAGUE</b></div>
+<div class="eyebrow">A LITTLE DISCIPLINE. A LOT OF MOMENTUM.</div><h1 id="authTitle">Your next chapter starts here.</h1><p id="authDesc">Sign in, create an account, or join the league as a guest.</p>
+<div id="emailFields"><input id="email" type="email" placeholder="Email address" autocomplete="email"><input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password"></div>
+<input id="displayName" maxlength="20" placeholder="Your display name">
+<button id="primaryAuth" class="wide">Create account</button><button id="guestAuth" class="wide secondary">Join as guest</button>
+<div class="switch" id="switchAuth">Already have an account? Log in</div><div class="tiny">Guest accounts are anonymous and tied to this browser. Create an account if you want to sign in on another device.</div>
+</div></div>
+<div class="app hidden" id="app">
+<header class="top"><div class="brand"><span class="logo">✦</span><div><b>STUDY LEAGUE</b><small>YOUR WEEK. YOUR RANK. YOUR PROGRESS.</small></div></div><div class="user"><span id="userName"></span><button class="ghost" id="logout">Sign out</button></div></header>
+<section class="hero"><div><div class="eyebrow">WEEKLY SEASON · STUDY TOGETHER</div><h1>Show up. Focus. Rise.</h1><p>Your friends are putting in the hours. Build your consistency and see where you stand.</p></div><div class="weekpill" id="todayLabel"></div></section>
+<div class="grid"><main>
+<section class="card"><h2>⏱ Focus session</h2><div class="timer" id="clock">00:00:00</div><div class="timerstate" id="timerState">Ready when you are</div><div class="actions"><button id="start">Start timer</button><button id="stop" class="secondary" disabled>Stop & save</button><button id="reset" class="ghost">Reset</button></div>
+<div class="divider"></div><h3>Add time manually</h3><div class="manual"><label>Hours<input id="hours" type="number" min="0" max="24" placeholder="0"></label><label>Minutes<input id="minutes" type="number" min="0" max="59" placeholder="30"></label><button id="addManual">Add time</button></div>
+<div class="stats"><div class="stat"><b id="myWeek">0h 0m</b><span>THIS WEEK</span></div><div class="stat"><b id="myRank">—</b><span>YOUR RANK</span></div><div class="stat"><b id="myDays">0/7</b><span>ACTIVE DAYS</span></div></div><div class="note">Manual entries are self-reported. Please log genuine focused study time.</div></section>
+<section class="card report"><div class="reporttop"><h2>📊 Weekly report card</h2><span class="tag">THIS WEEK</span></div><div class="muted" id="reportName"></div><div class="stats"><div class="stat"><b id="rHours">0h 0m</b><span>TOTAL TIME</span></div><div class="stat"><b id="rAverage">0m</b><span>DAILY AVERAGE</span></div><div class="stat"><b id="rSessions">0</b><span>SESSIONS</span></div></div><div class="bars" id="bars"></div><div class="note">Reports update automatically from saved sessions. Week runs Monday–Sunday.</div></section>
+</main><aside>
+<section class="card"><div class="reporttop"><h2>🏆 Weekly leaderboard</h2><span class="tag">LIVE</span></div><div class="muted subhead">Everyone in your league · ranked by study time</div><div id="leaderboard" class="loading">Loading league…</div></section>
+<section class="card report"><h2>📅 Recent study sessions</h2><div id="history" class="muted">Loading…</div></section>
+</aside></div><div class="footer">STUDY LEAGUE · CONSISTENCY OVER COMPETITION</div>
+</div><div id="toast" class="toast"></div><script type="module" src="app.js"></script></body></html>
